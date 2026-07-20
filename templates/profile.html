@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile | Internship Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3>My Profile</h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="text-center mb-4">
+
+                        <img src="{{ url_for('static', filename='images/profile.png') }}"
+                             class="rounded-circle border"
+                             width="150"
+                             height="150"
+                             alt="Profile">
+
+                    </div>
+
+                    <table class="table table-bordered">
+
+                        <tr>
+
+                            <th width="35%">Full Name</th>
+
+                            <td>{{ current_user.full_name }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Email</th>
+
+                            <td>{{ current_user.email }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Role</th>
+
+                            <td>{{ current_user.role }}</td>
+
+                        </tr>
+
+                    </table>
+
+                    <div class="text-center mt-4">
+
+                        <a href="{{ url_for('main.dashboard') }}"
+                           class="btn btn-primary">
+
+                            Back to Dashboard
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

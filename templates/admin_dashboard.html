@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard | Internship Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row mb-4">
+
+        <div class="col-12 text-center">
+
+            <h2 class="fw-bold text-danger">
+                Admin Dashboard
+            </h2>
+
+            <p class="text-muted">
+                Manage all registered users and internship applications.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Registered Users</h5>
+
+                    <h2 class="text-primary">
+
+                        {{ users|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Internship Applications</h5>
+
+                    <h2 class="text-success">
+
+                        {{ applications|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- User Table -->
+
+    <div class="card mt-5 shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>Registered Users</h4>
+
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for user in users %}
+
+                    <tr>
+
+                        <td>{{ user.id }}</td>
+
+                        <td>{{ user.full_name }}</td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>{{ user.role }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Applications Table -->
+
+    <div class="card mt-5 shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Internship Applications</h4>
+
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-success">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Student ID</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for application in applications %}
+
+                    <tr>
+
+                        <td>{{ application.id }}</td>
+
+                        <td>{{ application.company_name }}</td>
+
+                        <td>{{ application.job_role }}</td>
+
+                        <td>{{ application.status }}</td>
+
+                        <td>{{ application.user_id }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

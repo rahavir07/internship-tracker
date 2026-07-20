@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}
+Interview Schedule | Internship Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row mb-4">
+
+        <div class="col-md-12">
+
+            <h2 class="fw-bold text-primary">
+                Interview Schedule
+            </h2>
+
+            <p class="text-muted">
+                View all your scheduled internship interviews.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if applications %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Interview Date</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for application in applications %}
+
+                <tr>
+
+                    <td>{{ application.company_name }}</td>
+
+                    <td>{{ application.job_role }}</td>
+
+                    <td>
+
+                        {% if application.interview_date %}
+                            {{ application.interview_date }}
+                        {% else %}
+                            <span class="text-muted">
+                                Not Scheduled
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if application.status == "Interview Scheduled" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Interview Scheduled
+                            </span>
+
+                        {% elif application.status == "Selected" %}
+
+                            <span class="badge bg-success">
+                                Selected
+                            </span>
+
+                        {% elif application.status == "Rejected" %}
+
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-primary">
+                                Applied
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+
+        <h5>No interview records available.</h5>
+
+        <p>Add internship applications to see interview schedules here.</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

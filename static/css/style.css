@@ -1,0 +1,163 @@
+/* ======================================
+   Internship Tracker Management System
+   Professional Responsive Theme
+====================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#f4f7fb;
+
+    color:#222;
+
+    min-height:100vh;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:#0d6efd;
+
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-weight:bold;
+
+    font-size:24px;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:12px;
+
+}
+
+.nav-link:hover{
+
+    color:#ffc107 !important;
+
+}
+
+/* Cards */
+
+.card{
+
+    border:none;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+/* Buttons */
+
+.btn{
+
+    border-radius:8px;
+
+}
+
+.btn-primary{
+
+    background:#0d6efd;
+
+}
+
+.btn-success{
+
+    background:#198754;
+
+}
+
+.btn-warning{
+
+    color:white;
+
+}
+
+/* Forms */
+
+.form-control,
+
+.form-select{
+
+    border-radius:8px;
+
+}
+
+/* Tables */
+
+.table{
+
+    background:white;
+
+}
+
+.table th{
+
+    text-align:center;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:50px;
+
+    padding:15px;
+
+    text-align:center;
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .card{
+
+        margin-bottom:20px;
+
+    }
+
+    h1,h2,h3{
+
+        text-align:center;
+
+    }
+
+}

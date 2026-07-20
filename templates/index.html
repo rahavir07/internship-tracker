@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | Internship Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="row align-items-center mt-5">
+
+    <div class="col-lg-6">
+
+        <h1 class="display-4 fw-bold text-primary">
+            Internship Tracking Management System
+        </h1>
+
+        <p class="lead mt-4">
+            Track all your internship applications in one place.
+            Manage interviews, application status, resumes,
+            and reports with an easy-to-use dashboard.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="{{ url_for('main.register') }}"
+               class="btn btn-primary btn-lg me-3">
+                Register
+            </a>
+
+            <a href="{{ url_for('main.login') }}"
+               class="btn btn-outline-primary btn-lg">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+
+        <img src="{{ url_for('static', filename='images/internship.png') }}"
+             class="img-fluid"
+             style="max-height:350px;"
+             alt="Internship">
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center">
+
+    <h2 class="mb-4 text-primary">
+        Key Features
+    </h2>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h4>📄 Applications</h4>
+
+                <p>
+                    Store and manage internship applications
+                    with company details and current status.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h4>📅 Interviews</h4>
+
+                <p>
+                    Track interview schedules and important
+                    interview notes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h4>📊 Reports</h4>
+
+                <p>
+                    View application statistics and monitor
+                    internship progress easily.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
