@@ -7,7 +7,6 @@ class Config:
     SECRET_KEY = "internship_tracker_secret_key"
 
     SQLALCHEMY_DATABASE_URI = "sqlite:///internship.db"
-    )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
