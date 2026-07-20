@@ -6,10 +6,7 @@ class Config:
 
     SECRET_KEY = "internship_tracker_secret_key"
 
-    SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(
-        BASE_DIR,
-        "database",
-        "internship.db"
+    SQLALCHEMY_DATABASE_URI = "sqlite:///internship.db"
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
